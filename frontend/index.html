@@ -1,0 +1,17 @@
+<html>
+<body>
+    <h1>Deployment Testing</h1>
+
+    <button onclick="getData()">Connect Backend</button>
+
+    <h2 id="output"></h2>
+
+    <script>
+        async function getData() {
+            let res = await fetch("http://localhost:8000");
+            let data = await res.json();
+            document.getElementById("output").innerText = data.message;
+        }
+    </script>
+</body>
+</html>
