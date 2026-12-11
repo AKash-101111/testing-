@@ -1,17 +1,29 @@
 <html>
 <body>
-    <h1>Deployment Testing</h1>
 
-    <button onclick="getData()">Connect Backend</button>
+    <h1>Student Registration</h1>
+
+    <input id="name" placeholder="Enter student name">
+    <button onclick="save()">Submit</button>
 
     <h2 id="output"></h2>
 
     <script>
-        async function getData() {
-            let res = await fetch("http://localhost:8000");
+        async function save() {
+            let name = document.getElementById("name").value;
+
+            let res = await fetch(
+                "http://localhost:8000/add?name=" +
+                encodeURIComponent(name),
+                {method: "POST"}
+            );
+
             let data = await res.json();
-            document.getElementById("output").innerText = data.message;
+
+            document.getElementById("output").innerText =
+                data.message;
         }
     </script>
+
 </body>
 </html>
